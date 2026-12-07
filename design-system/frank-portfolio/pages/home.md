@@ -1,11 +1,14 @@
-# Frank Portfolio — Home overrides
+# FRANKVX — Home overrides
 
-The generated master supplies the storytelling pattern, asymmetric composition, visible grid, high contrast, and accessible interaction guidance. These deliberate overrides retain Frank’s existing dark identity and human tone.
+The reference portfolio informs cinematic pacing and a floating navigation pill. The supplied lime/black palette, portrait, biography, and original graphics define this implementation.
 
-- Palette: graphite #0c0e12; surface #15181e; text #f5f5f0; muted #a7aeb8; accent #d5ff70; secondary accent #b4a6ff. Light theme uses #f4f5f7, #ffffff, #171a20, #586170, and #335e00.
-- Type: Archivo for large display, DM Sans for body, Instrument Serif for editorial accents, system monospace for compact labels. Body 16px minimum. Functional labels 14px minimum.
-- Layout: asymmetric hero, interactive featured case, three-column project gallery, process narrative, personal profile, terminal playground, and contact.
-- Motion: restrained reveal and hover at 180–450ms; no scroll hijacking. Content remains readable without JavaScript; reduced-motion renders final states immediately. No perpetual marquee.
-- Touch: 44px minimum controls. Hover never carries required information. Native dialogs contain focus. Visible labels on terminal and searches. IME input is respected.
-- Integrity: academic biography from existing portfolio and conversation; WellFinder is in development; product preview uses the actual dashboard login screenshot; no invented outcomes, clients, awards, ratings, or proficiency percentages.
-- Scope: publish to portfolio-refresh preview only. Production publication remains pending owner approval.
+- Identity: FRANKVX, fourth-year IT student, web and mobile app developer, Vibe coder. Tagline: “Curiosity, code, and one more revision.”
+- Dark palette: background #090b09, surface #121512, text #f5f7f2, muted #adb5ac, accent #8cff16, secondary #c4e9a9. Light palette: background #f5f7f2, surface #ffffff, text #172012, muted #52604d, accent #3b6300.
+- Type: Space Grotesk display, DM Sans body, Instrument Serif accents, system monospace labels. Large readable body text; compact nonessential metadata only.
+- Layout: floating pill nav, cinematic hero, supplied portrait, biography, three scroll chapters, student capabilities, four retained projects, grouped tools, notes, terminal, personality, and direct contact.
+- Glass: restrained translucent navigation and cards with 15–20px blur, visible borders, and opaque media. Keep text readable across themes.
+- Motion: native scrolling with optional sticky chapters on roomy screens. No scroll hijacking. Reduced-motion and small screens show all chapter content without transitions. Pause typing in hidden tabs.
+- Accessibility: semantic reading order, named icon controls, visible focus, native modal focus handling, keyboard navigation, and text-only terminal output. Core content remains readable without JavaScript.
+- Integrity: use the supplied studio portrait and actual WellFinder login screenshot. WellFinder is in development. Label design concepts. No invented clients, awards, events, certificates, ratings, or proficiency percentages.
+- Scope: employment/learning portfolio; no freelance pricing or Hire Me flow. Events and certificates excluded. Public email and retained social links are user-authorized.
+- Deployment: portfolio-refresh preview only; production publication remains pending owner approval.

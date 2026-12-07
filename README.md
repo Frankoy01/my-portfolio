@@ -1,31 +1,30 @@
-# Frank Armand — Portfolio
+# FRANKVX — Portfolio
 
-An editorial developer portfolio built with HTML, CSS, and JavaScript. No build step or runtime dependencies.
+Frank Armand’s student developer portfolio, built with HTML, CSS, and JavaScript. No build step or runtime dependencies.
 
 ## Local preview
 
-Serve the repository with `python3 -m http.server 4173`, then open `http://localhost:4173`.
+Serve the repository with a static web server and open its local URL. In a managed Sites workspace, use `sites-preview start` with a staging directory.
 
 ## Experience
 
-- Asymmetric hero, dimensional portrait collage, and a color/monochrome portrait control
-- Actual WellFinder dashboard login screenshot, captured from the deployed web application, with a full-size viewer
-- Filterable project gallery and keyboard-accessible case-study dialogs with original design images
-- Interactive working-process narrative and expanded personal notes
-- Local Frank.exe terminal with help, about, projects, stack, now, principles, roast, and clear commands
-- Terminal command history, bounded output, composition-aware input, and text-only rendering
-- Persistent light/dark themes, Guimaras clock, active-section navigation, and quick navigation with Ctrl/Cmd + K or /
-- Optional after-hours personality copy, restrained entrance effects, and reduced-motion support
+- Cinematic neon-lime hero with restrained lighting, a layered glass portrait card, rotating roles, and a color/monochrome control
+- Original supplied portrait, optimized as WebP without changing its content
+- Native scroll-driven Curiosity / Connection / Iteration chapters on roomy screens; complete static chapters on smaller screens and with reduced motion
+- About, six student capabilities, project gallery, grouped tools, personal notes, and direct contact links
+- Actual WellFinder dashboard login screenshot with a full-size native-dialog viewer
+- Keyboard-accessible project details, project filters, quick navigation, persistent light/dark themes, and a Guimaras clock
+- Local Frank.exe terminal, command history, bounded text-only output, and an optional after-hours personality mode
 
 ## Content and design
 
-The academic biography and project context come from Frank’s existing portfolio and instructions. Design concepts are labeled. The WellFinder image is an actual login-page screenshot, without live monitoring or evaluation claims. Private contact details and repository contents are excluded.
+The identity is FRANKVX: fourth-year IT student, web and mobile app developer, and Vibe coder. The biography uses Frank’s existing portfolio and conversation. The public email and social links were supplied or retained at his request. Design concepts are labeled, and WellFinder remains described as in development. Events and certificates are omitted at Frank’s request. There are no freelance offers, fabricated accomplishments, or proficiency percentages.
 
-`design-system/frank-portfolio/MASTER.md` records the generated UI/UX Pro Max guidance. `pages/home.md` records the intentional dark editorial overrides. The implementation uses semantic CSS tokens and preserves complete reading order without motion effects.
+The reference portfolio informed the cinematic pacing and navigation; original assets and Frank’s lime/black palette give this site its own presentation. `design-system/frank-portfolio/MASTER.md` contains the generated UI/UX guidance; `pages/home.md` records the current intentional overrides.
 
 ## Validation
 
-JavaScript syntax, HTML anchor/asset checks, and browser interaction checks cover project filters, screenshot viewer, dialogs, process controls, terminal behavior and command history, quick navigation, themes, and portrait control. User input in the terminal renders as text. Browser iframe checks at 320, 375, 768, 1024, and 1440px found no horizontal document overflow after layout corrections. These are browser viewport checks, not physical-device tests.
+JavaScript syntax, HTML anchors, duplicate IDs, referenced assets, and browser interactions were checked. Browser review covers the screenshot viewer, chapter navigation, themes, and mobile navigation. Responsive iframe checks use 320, 375, 768, 1024, and 1440px containers. These are browser checks, not physical-device tests.
 
 ## Deployment
 

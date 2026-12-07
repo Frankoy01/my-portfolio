@@ -8,7 +8,7 @@
   function applyTheme(theme) {
     document.documentElement.dataset.theme = theme;
     themeButton.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
-    $('meta[name="theme-color"]').content = theme === 'dark' ? '#0c0e12' : '#f4f5f7';
+    $('meta[name="theme-color"]').content = theme === 'dark' ? '#090b09' : '#f5f7f2';
   }
   try { const saved = localStorage.getItem('frank-theme'); if (['light', 'dark'].includes(saved)) applyTheme(saved); } catch { /* Storage can be disabled. */ }
   themeButton.addEventListener('click', () => {
