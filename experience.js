@@ -1,0 +1,110 @@
+(() => {
+  'use strict';
+  const $ = selector => document.querySelector(selector);
+  const $$ = selector => [...document.querySelectorAll(selector)];
+  const announce = message => { $('#announcement').textContent = message; };
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const portraitButton = $('#portrait-color');
+  portraitButton.addEventListener('click', () => {
+    const enabled = !$('.hero-stage').classList.contains('portrait-in-color');
+    $('.hero-stage').classList.toggle('portrait-in-color', enabled);
+    portraitButton.setAttribute('aria-pressed', String(enabled));
+    portraitButton.setAttribute('aria-label', enabled ? 'Show portrait in monochrome' : 'Show portrait in color');
+    portraitButton.querySelector('span').textContent = enabled ? 'Monochrome' : 'Color portrait';
+  });
+
+  const imageDialog = $('#dashboard-image-dialog');
+  const imageOpener = $('#open-dashboard-image');
+  imageOpener.addEventListener('click', () => {
+    imageDialog.showModal();
+    imageDialog.scrollTop = 0;
+    imageDialog.querySelector('.close-dialog').focus();
+  });
+  imageDialog.addEventListener('close', () => imageOpener.focus());
+
+  const terminalOutput = $('#terminal-output');
+  const terminalInput = $('#terminal-input');
+  const history = [];
+  let historyIndex = 0, roastIndex = 0;
+  const roasts = [
+    '“Go ahead.” — Frank, moments before adding three more requirements.\n\nShort message. Ambitious roadmap.',
+    'Your final draft has a final draft.\nIts name is final_final_v7, and it would like a little privacy.',
+    'The UI moved two pixels.\nFrank has opened an investigation.',
+    'A 404 reference? The paragraph has been asked to surrender its ID badge.',
+    '“Make it professional, but human.”\nThe most consistent acceptance criterion in the repository.'
+  ];
+  const responses = {
+    help:'AVAILABLE COMMANDS\n\nabout       The human behind this website\nprojects    A short look at the work\nstack       The current toolbox\nnow         What I’m focused on\nprinciples  A few operating principles\nroast       A friendly, slightly too accurate observation\nclear       Start with a clean terminal\n\nUse ↑ and ↓ to revisit your commands.',
+    about:'FRANKVX / Frank Armand\nFourth-year BS Information Technology student\nGuimaras State University / Philippines\n\nInterested in useful software, considered interfaces, and the relationship between systems and the people using them.',
+    projects:'WellFinder — a GIS-based community water-source mapping and reporting capstone, in development.\n\nShoe shopping & pharmacy interfaces — visual design concepts.\n\nThis portfolio — a little code, a point of view, and one more revision.',
+    stack:'BUILD      React Native / Expo / TypeScript / HTML / CSS / JavaScript\nCONNECT    Supabase / authentication / GIS / offline workflows\nSHAPE      Figma / prototyping / photography / multimedia\nTHINK      System flows / research / Vibe coding\n\nA working toolkit, not a claim to have mastered everything.',
+    now:'Currently: developing WellFinder and refining the research and interfaces around it.\n\nOngoing: asking better questions, checking the sources, and learning through the work.',
+    principles:'Useful before decorative.\nClear before clever.\nVerify the reference.\nThink through the whole flow.\nVibe code thoughtfully. Own the result.\n\nAnd occasionally: yes, fix the spacing.'
+  };
+  function addLine(text, className) {
+    const line = document.createElement('p');
+    line.className = className;
+    line.textContent = text;
+    terminalOutput.append(line);
+  }
+  function runCommand(raw) {
+    const input = raw.trim().slice(0, 100);
+    if (!input) { terminalInput.focus({preventScroll:true}); return; }
+    const command = input.toLowerCase();
+    history.push(input); if (history.length > 50) history.shift(); historyIndex = history.length;
+    if (command === 'clear') {
+      terminalOutput.replaceChildren();
+      addLine('Clean slate. Same curiosity. Type help to start again.', 'terminal-muted');
+    } else {
+      addLine(`~ / ${input}`, 'terminal-command');
+      const response = command === 'roast' ? roasts[roastIndex++ % roasts.length] : responses[command];
+      addLine(response || `Unknown command: ${input}\nTry help, about, projects, stack, now, principles, roast, or clear.`, 'terminal-response');
+      // Keep the toy small, even after repeated visits.
+      while (terminalOutput.children.length > 45) terminalOutput.firstElementChild.remove();
+    }
+    terminalInput.value = '';
+    terminalOutput.scrollTop = terminalOutput.scrollHeight;
+  }
+  $('#terminal-form').addEventListener('submit', event => {
+    event.preventDefault();
+    if (terminalInput.dataset.composing === 'true') return;
+    runCommand(terminalInput.value);
+  });
+  terminalInput.addEventListener('compositionstart', () => { terminalInput.dataset.composing = 'true'; });
+  terminalInput.addEventListener('compositionend', () => { terminalInput.dataset.composing = 'false'; });
+  terminalInput.addEventListener('keydown', event => {
+    if (event.isComposing || !['ArrowUp','ArrowDown'].includes(event.key)) return;
+    event.preventDefault();
+    historyIndex = Math.max(0, Math.min(history.length, historyIndex + (event.key === 'ArrowUp' ? -1 : 1)));
+    terminalInput.value = history[historyIndex] || '';
+    terminalInput.setSelectionRange(terminalInput.value.length, terminalInput.value.length);
+  });
+  $$('[data-terminal]').forEach(button => button.addEventListener('click', () => { runCommand(button.dataset.terminal); }));
+
+  const reveals = $$('.section-heading, .about-grid, .notes-grid article');
+  if ('IntersectionObserver' in window && !motionPreference.matches) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('reveal','entered');
+        revealObserver.unobserve(entry.target);
+      });
+    }, {threshold:0.08});
+    reveals.forEach(item => revealObserver.observe(item));
+  }
+  if ('IntersectionObserver' in window) {
+    const links = $$('.desktop-nav a');
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        links.forEach(link => {
+          const active = link.getAttribute('href') === `#${entry.target.id}`;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current');
+        });
+      });
+    }, {rootMargin:'-15% 0px -45% 0px',threshold:0});
+    ['home','about','services','work','skills'].forEach(id => sectionObserver.observe(document.getElementById(id)));
+  }
+})();
