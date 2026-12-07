@@ -7,5 +7,5 @@ The generated master supplies the storytelling pattern, asymmetric composition, 
 - Layout: asymmetric hero, interactive featured case, three-column project gallery, process narrative, personal profile, terminal playground, and contact.
 - Motion: restrained reveal and hover at 180–450ms; no scroll hijacking. Content remains readable without JavaScript; reduced-motion renders final states immediately. No perpetual marquee.
 - Touch: 44px minimum controls. Hover never carries required information. Native dialogs contain focus. Visible labels on terminal and searches. IME input is respected.
-- Integrity: academic biography from existing portfolio and conversation; WellFinder is in development; product preview explicitly uses sample records; no invented outcomes, clients, awards, ratings, or proficiency percentages.
+- Integrity: academic biography from existing portfolio and conversation; WellFinder is in development; product preview uses the actual dashboard login screenshot; no invented outcomes, clients, awards, ratings, or proficiency percentages.
 - Scope: publish to portfolio-refresh preview only. Production publication remains pending owner approval.

@@ -14,41 +14,14 @@
     portraitButton.querySelector('span').textContent = enabled ? 'Back to monochrome?' : 'A little color?';
   });
 
-  // These sample records drive an interface demonstration only.
-  const sources = {
-    'well-a': {name:'Community deepwell A',type:'Deepwell · Sample record',note:'A sample detail card for a mapped community source.'},
-    'well-b': {name:'Community deepwell B',type:'Deepwell · Sample record',note:'A second sample source, showing how locations can be explored.'},
-    spring: {name:'Community spring',type:'Spring · Sample record',note:'A source-type example. These are illustrative records, not live locations.'}
-  };
-  const sourcePins = $$('.source-pin');
-  let selectedSource = 'well-a';
-  function selectSource(id, shouldAnnounce = true) {
-    const source = sources[id];
-    if (!source) return;
-    selectedSource = id;
-    sourcePins.forEach(pin => {
-      const selected = pin.dataset.source === id;
-      pin.classList.toggle('selected', selected);
-      pin.setAttribute('aria-pressed', String(selected));
-    });
-    $('#sample-source-name').textContent = source.name;
-    $('#sample-source-type').textContent = source.type;
-    $('#sample-source-note').textContent = source.note;
-    if (shouldAnnounce) announce(`${source.name} selected. Illustrative record.`);
-  }
-  sourcePins.forEach(pin => pin.addEventListener('click', () => selectSource(pin.dataset.source)));
-  $$('[data-source-filter]').forEach(button => button.addEventListener('click', () => {
-    const filter = button.dataset.sourceFilter;
-    $$('[data-source-filter]').forEach(item => {
-      const active = item === button;
-      item.classList.toggle('active', active); item.setAttribute('aria-pressed', String(active));
-    });
-    sourcePins.forEach(pin => { pin.hidden = filter !== 'all' && pin.dataset.sourceType !== filter; });
-    if (sourcePins.find(pin => pin.dataset.source === selectedSource)?.hidden) {
-      selectSource(sourcePins.find(pin => !pin.hidden).dataset.source, false);
-    }
-    announce(`${sourcePins.filter(pin => !pin.hidden).length} sample sources shown.`);
-  }));
+  const imageDialog = $('#dashboard-image-dialog');
+  const imageOpener = $('#open-dashboard-image');
+  imageOpener.addEventListener('click', () => {
+    imageDialog.showModal();
+    imageDialog.scrollTop = 0;
+    imageDialog.querySelector('.close-dialog').focus();
+  });
+  imageDialog.addEventListener('close', () => imageOpener.focus());
 
   const steps = {
     question: {
